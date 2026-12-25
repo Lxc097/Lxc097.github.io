@@ -7,7 +7,7 @@
   <title>LiXinchen · 拆开看看</title>
   <meta name="description" content="LiXinchen 的积木小站。点开小机器人的零件，看看我的 STAR-CCM+ 仿真、CATIA 建模和照片。">
   <link rel="icon" href="mark.svg">
-  <link rel="stylesheet" href="bench.css">
+  <link rel="stylesheet" href="bench.css?v=scout2">
   <link rel="stylesheet" href="inside.css">
 </head>
 <body>
@@ -30,13 +30,22 @@
     <div class="drawing-board">
       <div class="shadow"></div>
       <svg class="wires" aria-hidden="true"></svg>
-      <div class="toy">
-        <div class="piece left-foot" data-key="cad"><img draggable="false" src="piece5.png" alt=""></div>
-        <div class="piece right-foot" data-key="cad"><img draggable="false" src="piece6.png" alt=""></div>
-        <div class="piece body" data-key="cad"><img draggable="false" src="piece2.png" alt=""></div>
-        <div class="piece helmet" data-key="about"><img draggable="false" src="piece1.png" alt=""></div>
-        <div class="piece fan" data-key="cfd"><img draggable="false" src="piece3.png" alt=""></div>
-        <div class="piece camera" data-key="photos"><img draggable="false" src="piece4.png" alt=""></div>
+      <div class="toy" id="robot">
+        <div class="piece left-foot" data-key="cad"><img draggable="false" src="scout5.png" alt=""></div>
+        <div class="piece right-foot" data-key="cad"><img draggable="false" src="scout6.png" alt=""></div>
+        <div class="piece body" data-key="cad"><img draggable="false" src="scout2.png" alt="">
+          <button class="latch" aria-label="拆开机器人" aria-pressed="false">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 13V6h7m6 0h7v7m0 6v7h-7m-6 0H6v-7"/></svg>
+          </button>
+        </div>
+        <div class="piece helmet" data-key="about">
+          <img draggable="false" src="scout1.png" alt="">
+          <div class="visor" aria-hidden="true">
+            <div class="gaze"><i></i><i></i></div>
+          </div>
+        </div>
+        <div class="piece fan" data-key="cfd"><img draggable="false" src="scout3.png" alt=""></div>
+        <div class="piece camera" data-key="photos"><img draggable="false" src="scout4.png" alt=""></div>
       </div>
       <a class="note left high" href="#about" data-key="about"><span><b>01</b>关于我</span><small>LiXinchen</small></a>
       <a class="note right high" href="#cad" data-key="cad"><span><b>02</b>三维建模</span><small>CATIA</small></a>
@@ -45,25 +54,14 @@
     </div>
   </main>
   <footer>
-    <div class="edition"><strong>LX–01</strong><i></i></div>
-    <div class="controller">
-      <div class="rail">
-        <button id="assemble" aria-label="拼合机器人" title="拼合">
-          <svg viewBox="0 0 24 24"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/></svg>
-        </button>
-        <input id="explode" type="range" min="0" max="100" value="42" aria-label="拆解程度">
-        <button id="scatter" aria-label="拆开机器人" title="拆开">
-          <svg viewBox="0 0 24 24"><path d="M1 1h7v7H1zM16 1h7v7h-7zM1 16h7v7H1zM16 16h7v7h-7z"/></svg>
-        </button>
-      </div>
-      <p>拖动拆装，点零件看看</p>
-    </div>
+    <div class="edition"><strong>LX–02</strong><i></i></div>
+    <button class="hint" aria-controls="robot"><i aria-hidden="true"></i><span>按下胸前的橙色按钮，拆开看看</span></button>
     <button id="replay"><svg viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 .6 6M4 3v7h7"/></svg>重播</button>
   </footer>
   <dialog id="inside" aria-labelledby="inside-title"></dialog>
   <script src="content.js"></script>
   <script src="album.js"></script>
   <script src="inside.js"></script>
-  <script src="bench.js"></script>
+  <script src="bench.js?v=scout2"></script>
 </body>
 </html>
