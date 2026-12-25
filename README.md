@@ -1,32 +1,20 @@
-# LiXinchen 工程作品集
+# LiXinchen 的积木小站
 
-原生 HTML / CSS / JavaScript，无需安装依赖或构建。为 GitHub Pages 配置，所有资源使用相对路径，同时兼容个人域名和项目子路径。
+首页由六张独立的积木渲染图组成。用滑块控制拆装，点击零件或旁边的标注打开相应内容。也可以用 Tab、Enter 和方向键操作，Esc 返回。开启系统“减少动态效果”时跳过自动装配。
 
-## 本地预览
+- 头盔 [关于我](https://lxc097.github.io/#about)
+- 机身与鞋子 [CATIA 三维建模](https://lxc097.github.io/#cad)
+- 叶轮 [STAR-CCM+ 流体仿真](https://lxc097.github.io/#cfd)
+- 相机 [摄影](https://lxc097.github.io/#photos)
 
-在本目录运行 `python -m http.server 8080`（没有 `python` 时用 `python3`），打开 http://localhost:8080 。
+原来的 [工程作品](https://lxc097.github.io/#work) 链接仍然可用。
 
-## 发布到 GitHub Pages
+## 编辑
 
-1. 在 Lxc097 账号新建公开仓库 `Lxc097.github.io`（若已有该仓库，先检查已有内容）。
-2. 将本项目文件提交到 `main` 分支，保留 `.nojekyll`。
-3. 仓库 Settings → Pages → Build and deployment → Source 选择 Deploy from a branch，分支选择 main，目录选择 / (root)，保存。
-4. 等待 GitHub 自动部署成功后访问 https://lxc097.github.io/ 。
+- 在 content.js 编辑作品。category 用 cad 或 cfd。上传封面到 assets 并在 image 里填相对路径。真实项目用 sample: false，此时会显示 title、description 和 sections 中的内容。
+- 在 album.js 中按展示顺序写入图片路径，例如 `const photos = ["photos/sunset.jpg"];`，同步上传对应图片。空列表会显示胶卷插画。
+- 在 inside.js 中编辑介绍和示例图。bench.js 控制拆装、标注和导航。首页和内页样式分别在 bench.css 和 inside.css。
 
-官方说明：https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
+## 预览和发布
 
-## 更新真实作品
-
-编辑 `content.js` 中的项目：`title` 标题、`description` 简介、`category` 为 cfd 或 cad、`tool` 软件名称、`tags` 标签、`sections` 项目详情。将图片存入 `assets/`，设置 `image: './assets/文件名.webp'`。真实项目补充完成后将 `sample` 改为 false，并修改 index.html 中的示例说明。示意图仅用于版式演示，不能替代真实仿真结果。
-
-个人介绍和 GitHub 联系链接位于 `index.html`。配色与响应式样式位于 `exhibition.css`。
-
-建议每个项目包含：背景与目标、本人负责内容、建模过程、求解/设计方法、验证、真实结果与局限。不要上传不允许公开的模型和资料。
-
-## 变更记录
-
-- 删除未再引用的 `style.css`。页面只链接 `exhibition.css`，两份文件内容相同。
-- 增加 `.gitignore`，忽略系统与编辑器临时文件。
-- 修正 304px 及更窄时导航中文被拆成单字、或贴住品牌的问题：链接不换行，导航放到品牌下一行。
-- 「管道内流」的卡片和详情会写出同一个 SVG 渐变 id。现在每次绘制使用不同 id。
-- 增加站点图标，避免浏览器请求 `/favicon.ico` 时出现 404。
+无需安装依赖。直接打开 index.html 或运行 `python -m http.server 8080 --bind 127.0.0.1`。GitHub Pages 从 main 分支的根目录自动发布。
